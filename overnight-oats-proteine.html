@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overnight Oats Protéiné | Recette Adaptable</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --beige-light: #FAF7F2;
+            --beige: #F5EFE6;
+            --beige-dark: #E8DFD0;
+            --brown-light: #C4A77D;
+            --brown: #8B7355;
+            --brown-dark: #5C4D3C;
+            --black: #2D2A26;
+            --white: #FFFFFF;
+            --green: #4A7C59;
+            --green-light: #E8F0EA;
+            --red: #C45C4A;
+            --red-light: #FAEAE8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--beige-light);
+            color: var(--black);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .brand {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--brown);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .brand span {
+            font-weight: 600;
+            color: var(--brown-dark);
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--brown);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(28px, 7vw, 44px);
+            font-weight: 500;
+            color: var(--brown-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--brown);
+            margin-bottom: 24px;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--brown);
+        }
+
+        .meta-item svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--brown-light);
+        }
+
+        /* Section commune */
+        section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 20px rgba(93, 77, 60, 0.06);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--brown-dark);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2 .icon {
+            width: 32px;
+            height: 32px;
+            background: var(--beige);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h2 svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--brown);
+        }
+
+        /* Contrôles */
+        .controls-grid {
+            display: grid;
+            gap: 28px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .control-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .control-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--brown-dark);
+        }
+
+        /* Slider custom avec labels intégrés */
+        .slider-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .slider-label-left,
+        .slider-label-right {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--brown);
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        .slider-container {
+            position: relative;
+            flex: 1;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, var(--beige-dark), var(--brown-light));
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            background: var(--white);
+            border: 3px solid var(--brown);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(93, 77, 60, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 14px rgba(93, 77, 60, 0.35);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            background: var(--white);
+            border: 3px solid var(--brown);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(93, 77, 60, 0.25);
+        }
+
+        /* Toggle protéines - 3 options */
+        .protein-toggle {
+            display: flex;
+            gap: 10px;
+        }
+
+        .protein-btn {
+            flex: 1;
+            padding: 16px 12px;
+            border: 2px solid var(--beige-dark);
+            background: var(--white);
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--brown);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .protein-btn:hover {
+            border-color: var(--brown-light);
+        }
+
+        .protein-btn.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: var(--white);
+        }
+
+        .protein-btn .emoji {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .protein-btn .label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .protein-btn .desc {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        /* Macros résumé */
+        .macros-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .macro-card {
+            background: var(--beige-light);
+            border-radius: 14px;
+            padding: 16px 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .macro-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .macro-card.highlight-green {
+            background: var(--green-light);
+        }
+
+        .macro-card.highlight-green .macro-value {
+            color: var(--green);
+        }
+
+        .macro-value {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--brown-dark);
+            line-height: 1.2;
+        }
+
+        .macro-unit {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            color: var(--brown);
+        }
+
+        .macro-label {
+            font-size: 12px;
+            color: var(--brown);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Ingrédients */
+        .ingredients-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .ingredient-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: var(--beige-light);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .ingredient-row:hover {
+            background: var(--beige);
+        }
+
+        .ingredient-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .ingredient-emoji {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ingredient-name {
+            font-weight: 500;
+            color: var(--brown-dark);
+        }
+
+        .ingredient-detail {
+            font-size: 13px;
+            color: var(--brown);
+            margin-top: 2px;
+        }
+
+        .ingredient-quantity {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--brown-dark);
+            text-align: right;
+            min-width: 80px;
+            transition: all 0.3s ease;
+        }
+
+        .ingredient-quantity span {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--brown);
+        }
+
+        /* Instructions */
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step {
+            display: flex;
+            gap: 18px;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--brown-dark);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+            padding-top: 6px;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: var(--brown-dark);
+            margin-bottom: 6px;
+        }
+
+        .step-text {
+            font-size: 15px;
+            color: var(--brown);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .tips {
+            background: var(--beige);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-top: 8px;
+        }
+
+        .tips-title {
+            font-weight: 600;
+            color: var(--brown-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-text {
+            font-size: 14px;
+            color: var(--brown);
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 520px) {
+            .container {
+                padding: 24px 16px 60px;
+            }
+
+            section {
+                padding: 24px 20px;
+                border-radius: 16px;
+            }
+
+            .macros-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .meta {
+                gap: 20px;
+            }
+
+            .protein-toggle {
+                flex-direction: column;
+            }
+
+            .protein-btn {
+                flex-direction: row;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                text-align: left;
+                padding: 14px 18px;
+            }
+
+            .protein-btn .emoji {
+                margin-bottom: 0;
+                font-size: 24px;
+            }
+
+            .protein-btn .text-wrap {
+                flex: 1;
+            }
+
+            .slider-label-left,
+            .slider-label-right {
+                font-size: 11px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        section:nth-child(2) { animation-delay: 0.1s; }
+        section:nth-child(3) { animation-delay: 0.2s; }
+        section:nth-child(4) { animation-delay: 0.3s; }
+
+        .ingredient-quantity, .macro-value {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">Arthur Hénon · <span>AH Coaching</span></div>
+            <span class="tag">Petit-déjeuner</span>
+            <h1>Overnight Oats Protéiné</h1>
+            <p class="subtitle">Préparé la veille • Haute protéine • Perte de poids</p>
+            <div class="meta">
+                <div class="meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>5 min (la veille)</span>
+                </div>
+                <div class="meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                    <span>Repos une nuit</span>
+                </div>
+                <div class="meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                    </svg>
+                    <span>Perte de poids</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Personnalisation -->
+        <section>
+            <h2>
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                    </svg>
+                </span>
+                Personnalise ta recette
+            </h2>
+
+            <div class="controls-grid">
+                <!-- Calories - curseur simplifié -->
+                <div class="control-group">
+                    <div class="control-header">
+                        <span class="control-label">Taille de la portion</span>
+                    </div>
+                    <div class="slider-wrapper">
+                        <span class="slider-label-left">− kcals</span>
+                        <div class="slider-container">
+                            <input type="range" id="calories-slider" min="200" max="450" step="25" value="300" oninput="updateRecipe()">
+                        </div>
+                        <span class="slider-label-right">+ kcals</span>
+                    </div>
+                </div>
+
+                <!-- Niveau de protéines -->
+                <div class="control-group">
+                    <div class="control-header">
+                        <span class="control-label">Niveau de protéines</span>
+                    </div>
+                    <div class="protein-toggle">
+                        <button class="protein-btn" data-protein="low" onclick="setProteinLevel('low')">
+                            <span class="emoji">🥗</span>
+                            <span class="text-wrap">
+                                <span class="label">Équilibré</span>
+                                <span class="desc">~20% protéines</span>
+                            </span>
+                        </button>
+                        <button class="protein-btn active" data-protein="medium" onclick="setProteinLevel('medium')">
+                            <span class="emoji">💪</span>
+                            <span class="text-wrap">
+                                <span class="label">Protéiné</span>
+                                <span class="desc">~30% protéines</span>
+                            </span>
+                        </button>
+                        <button class="protein-btn" data-protein="high" onclick="setProteinLevel('high')">
+                            <span class="emoji">🏋️</span>
+                            <span class="text-wrap">
+                                <span class="label">Hyper-prot</span>
+                                <span class="desc">~40% protéines</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Macros -->
+            <div class="macros-grid" style="margin-top: 28px;">
+                <div class="macro-card highlight-green">
+                    <div class="macro-value" id="macro-cal">300</div>
+                    <div class="macro-label">Calories</div>
+                </div>
+                <div class="macro-card highlight-green">
+                    <div class="macro-value" id="macro-prot">25<span class="macro-unit">g</span></div>
+                    <div class="macro-label">Protéines</div>
+                </div>
+                <div class="macro-card">
+                    <div class="macro-value" id="macro-carb">35<span class="macro-unit">g</span></div>
+                    <div class="macro-label">Glucides</div>
+                </div>
+                <div class="macro-card">
+                    <div class="macro-value" id="macro-fat">5<span class="macro-unit">g</span></div>
+                    <div class="macro-label">Lipides</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ingrédients -->
+        <section>
+            <h2>
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z" />
+                    </svg>
+                </span>
+                Ingrédients
+            </h2>
+
+            <div class="ingredients-list">
+                <div class="ingredient-row">
+                    <div class="ingredient-info">
+                        <span class="ingredient-emoji">🌾</span>
+                        <div>
+                            <div class="ingredient-name">Flocons d'avoine</div>
+                            <div class="ingredient-detail">Petits flocons</div>
+                        </div>
+                    </div>
+                    <div class="ingredient-quantity" id="ing-avoine">40 <span>g</span></div>
+                </div>
+
+                <div class="ingredient-row">
+                    <div class="ingredient-info">
+                        <span class="ingredient-emoji">🥛</span>
+                        <div>
+                            <div class="ingredient-name">Fromage blanc 0%</div>
+                            <div class="ingredient-detail">Source de protéines</div>
+                        </div>
+                    </div>
+                    <div class="ingredient-quantity" id="ing-fromage">150 <span>g</span></div>
+                </div>
+
+                <div class="ingredient-row">
+                    <div class="ingredient-info">
+                        <span class="ingredient-emoji">🥛</span>
+                        <div>
+                            <div class="ingredient-name">Lait écrémé</div>
+                            <div class="ingredient-detail">Ou lait d'amande non sucré</div>
+                        </div>
+                    </div>
+                    <div class="ingredient-quantity" id="ing-lait">80 <span>ml</span></div>
+                </div>
+
+                <div class="ingredient-row">
+                    <div class="ingredient-info">
+                        <span class="ingredient-emoji">🍓</span>
+                        <div>
+                            <div class="ingredient-name">Fruits rouges</div>
+                            <div class="ingredient-detail">Frais ou surgelés</div>
+                        </div>
+                    </div>
+                    <div class="ingredient-quantity" id="ing-fruits">60 <span>g</span></div>
+                </div>
+
+                <div class="ingredient-row" style="background: transparent; padding: 8px 18px;">
+                    <div class="ingredient-info">
+                        <span class="ingredient-emoji">🍯</span>
+                        <div>
+                            <div class="ingredient-name">Édulcorant / Cannelle</div>
+                            <div class="ingredient-detail">Optionnel, pour le goût</div>
+                        </div>
+                    </div>
+                    <div class="ingredient-quantity" style="color: var(--brown-light); font-size: 16px;">À volonté</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instructions -->
+        <section>
+            <h2>
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                    </svg>
+                </span>
+                Préparation (la veille)
+            </h2>
+
+            <div class="steps-list">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Mélanger les ingrédients secs et humides</div>
+                        <div class="step-text">Dans un bocal ou un bol, mettre les flocons d'avoine, le fromage blanc 0% et le lait écrémé. Bien mélanger pour que les flocons soient imbibés.</div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Ajouter les saveurs</div>
+                        <div class="step-text">Ajouter l'édulcorant si tu veux un goût sucré, et une pincée de cannelle. Mélanger à nouveau.</div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Réfrigérer une nuit</div>
+                        <div class="step-text">Couvrir et placer au réfrigérateur pour minimum 4h, idéalement toute la nuit. Les flocons vont gonfler et devenir crémeux.</div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Le matin : ajouter les fruits et déguster</div>
+                        <div class="step-text">Sortir du frigo, mélanger une dernière fois. Ajouter les fruits rouges sur le dessus. C'est prêt — tu peux manger froid ou tiédir 30 sec au micro-ondes.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <div class="tips-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                    </svg>
+                    Astuce meal prep
+                </div>
+                <div class="tips-text">
+                    Prépare 3 à 4 portions le dimanche soir dans des bocaux séparés. Ça se conserve 3-4 jours au frigo. Le matin, tu attrapes ton bocal et tu files — zéro temps perdu ! Pour encore plus de protéines, ajoute 1 dosette de whey vanille dans le mélange.
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Valeurs nutritionnelles pour 100g ou 100ml
+        const nutrition = {
+            avoine: { cal: 370, prot: 13, carb: 60, fat: 7 }, // flocons d'avoine secs
+            fromage: { cal: 45, prot: 8, carb: 4, fat: 0.1 }, // fromage blanc 0%
+            lait: { cal: 35, prot: 3.5, carb: 5, fat: 0.1 }, // lait écrémé
+            fruits: { cal: 40, prot: 1, carb: 9, fat: 0.3 } // fruits rouges mix
+        };
+
+        // Ratios de protéines selon le niveau
+        const proteinLevels = {
+            low: 0.20,
+            medium: 0.30,
+            high: 0.40
+        };
+
+        // État actuel
+        let state = {
+            targetCal: 300,
+            proteinLevel: 'medium'
+        };
+
+        // Quantités calculées
+        let quantities = {
+            avoine: 40,
+            fromage: 150,
+            lait: 80,
+            fruits: 60
+        };
+
+        function setProteinLevel(level) {
+            state.proteinLevel = level;
+            
+            document.querySelectorAll('.protein-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.protein === level) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            updateRecipe();
+        }
+
+        function updateRecipe() {
+            state.targetCal = parseInt(document.getElementById('calories-slider').value);
+            calculateQuantities();
+            updateDisplay();
+        }
+
+        function calculateQuantities() {
+            const targetCal = state.targetCal;
+            const proteinRatio = proteinLevels[state.proteinLevel];
+            
+            // Protéines cibles en grammes
+            const targetProt = (targetCal * proteinRatio) / 4;
+            
+            // Lait : portion fixe (pour la texture)
+            const laitML = 80;
+            const laitCal = (laitML / 100) * nutrition.lait.cal;
+            const laitProt = (laitML / 100) * nutrition.lait.prot;
+            
+            // Fruits : portion proportionnelle
+            let fruitsG = Math.round((targetCal / 300) * 60 / 10) * 10;
+            fruitsG = Math.max(40, Math.min(fruitsG, 100));
+            const fruitsCal = (fruitsG / 100) * nutrition.fruits.cal;
+            const fruitsProt = (fruitsG / 100) * nutrition.fruits.prot;
+            
+            // Calories et protéines restantes pour avoine + fromage
+            let remainingCal = targetCal - laitCal - fruitsCal;
+            let remainingProt = targetProt - laitProt - fruitsProt;
+            
+            remainingCal = Math.max(remainingCal, 150);
+            remainingProt = Math.max(remainingProt, 15);
+            
+            // Fromage blanc : source principale de protéines (8g/100g, 45cal/100g)
+            // Avoine : source principale de glucides (13g prot/100g, 370cal/100g)
+            
+            // On vise ~70% des protéines restantes avec le fromage blanc
+            const protFromFromage = remainingProt * 0.70;
+            let fromageG = (protFromFromage / nutrition.fromage.prot) * 100;
+            fromageG = Math.max(100, Math.min(fromageG, 300));
+            fromageG = Math.round(fromageG / 10) * 10;
+            
+            const fromageCal = (fromageG / 100) * nutrition.fromage.cal;
+            
+            // Avoine avec les calories restantes
+            let calForAvoine = remainingCal - fromageCal;
+            calForAvoine = Math.max(calForAvoine, 100);
+            
+            let avoineG = (calForAvoine / nutrition.avoine.cal) * 100;
+            avoineG = Math.max(25, Math.min(avoineG, 80));
+            avoineG = Math.round(avoineG / 5) * 5;
+            
+            quantities = {
+                avoine: avoineG,
+                fromage: fromageG,
+                lait: laitML,
+                fruits: fruitsG
+            };
+        }
+
+        function calculateMacros() {
+            let totalCal = 0, totalProt = 0, totalCarb = 0, totalFat = 0;
+            
+            // Avoine
+            totalCal += (quantities.avoine / 100) * nutrition.avoine.cal;
+            totalProt += (quantities.avoine / 100) * nutrition.avoine.prot;
+            totalCarb += (quantities.avoine / 100) * nutrition.avoine.carb;
+            totalFat += (quantities.avoine / 100) * nutrition.avoine.fat;
+            
+            // Fromage blanc
+            totalCal += (quantities.fromage / 100) * nutrition.fromage.cal;
+            totalProt += (quantities.fromage / 100) * nutrition.fromage.prot;
+            totalCarb += (quantities.fromage / 100) * nutrition.fromage.carb;
+            totalFat += (quantities.fromage / 100) * nutrition.fromage.fat;
+            
+            // Lait
+            totalCal += (quantities.lait / 100) * nutrition.lait.cal;
+            totalProt += (quantities.lait / 100) * nutrition.lait.prot;
+            totalCarb += (quantities.lait / 100) * nutrition.lait.carb;
+            totalFat += (quantities.lait / 100) * nutrition.lait.fat;
+            
+            // Fruits
+            totalCal += (quantities.fruits / 100) * nutrition.fruits.cal;
+            totalProt += (quantities.fruits / 100) * nutrition.fruits.prot;
+            totalCarb += (quantities.fruits / 100) * nutrition.fruits.carb;
+            totalFat += (quantities.fruits / 100) * nutrition.fruits.fat;
+            
+            return {
+                cal: Math.round(totalCal),
+                prot: Math.round(totalProt),
+                carb: Math.round(totalCarb),
+                fat: Math.round(totalFat)
+            };
+        }
+
+        function updateDisplay() {
+            document.getElementById('ing-avoine').innerHTML = `${quantities.avoine} <span>g</span>`;
+            document.getElementById('ing-fromage').innerHTML = `${quantities.fromage} <span>g</span>`;
+            document.getElementById('ing-lait').innerHTML = `${quantities.lait} <span>ml</span>`;
+            document.getElementById('ing-fruits').innerHTML = `${quantities.fruits} <span>g</span>`;
+            
+            const macros = calculateMacros();
+            
+            document.getElementById('macro-cal').textContent = macros.cal;
+            document.getElementById('macro-prot').innerHTML = `${macros.prot}<span class="macro-unit">g</span>`;
+            document.getElementById('macro-carb').innerHTML = `${macros.carb}<span class="macro-unit">g</span>`;
+            document.getElementById('macro-fat').innerHTML = `${macros.fat}<span class="macro-unit">g</span>`;
+        }
+
+        // Initialisation
+        updateRecipe();
+    </script>
+</body>
+</html>
